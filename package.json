@@ -46,7 +46,7 @@
     "@vitalets/google-translate-api": "^9.2.1",
     "colorette": "^2.0.20",
     "configstore": "^8.0.0",
-    "puppeteer": "^25.16.0",
+    "puppeteer": "^25.19.0",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3"
   },
