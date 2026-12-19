@@ -8,6 +8,7 @@ import {
     CODE_STATES,
     CODE_STATE_CHANNELS,
     EVENT_CHANNELS,
+    DERIVERS,
     channelStateObjects,
     channelStateValues,
 } from './lib/channelStates';
@@ -1853,7 +1854,11 @@ class HmIpCloudAccesspointAdapter extends Adapter {
                         ),
                     );
                     promises.push(
-                        this.secureSetStateAsync(`groups.${group.id}.valvePosition`, group.valvePosition, true),
+                        this.secureSetStateAsync(
+                            `groups.${group.id}.valvePosition`,
+                            DERIVERS.percent(group.valvePosition),
+                            true,
+                        ),
                     );
                     promises.push(this.secureSetStateAsync(`groups.${group.id}.sabotage`, group.sabotage, true));
                     break;
@@ -2721,7 +2726,16 @@ class HmIpCloudAccesspointAdapter extends Adapter {
                 promises.push(
                     this.extendObject(`groups.${group.id}.valvePosition`, {
                         type: 'state',
-                        common: { name: 'valvePosition', type: 'number', role: 'value', read: true, write: false },
+                        common: {
+                            name: 'valvePosition',
+                            type: 'number',
+                            role: 'value.valve',
+                            unit: '%',
+                            min: 0,
+                            max: 100,
+                            read: true,
+                            write: false,
+                        },
                         native: {},
                     }),
                 );

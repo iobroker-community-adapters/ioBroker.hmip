@@ -292,6 +292,18 @@ describe('group objects', () => {
         assert.ok(!('groups.G-H.profileMode' in adapter.states));
     });
 
+    // the cloud reports the valve of a heating group as a 0..1 fraction, like the one of its thermostats
+    it('publishes the valve position of a heating group as the percentage its thermostats show', async () => {
+        const adapter = createHarness();
+        const group = { id: 'G-V', type: 'HEATING', label: 'Living', valvePosition: 0.465 };
+        await adapter._createObjectsForGroup(group);
+        await adapter._updateGroupStates(group);
+
+        assert.deepStrictEqual(adapter.states['groups.G-V.valvePosition'], { val: 46.5, ack: true });
+        assert.strictEqual(adapter.objects['groups.G-V.valvePosition'].common.role, 'value.valve');
+        assert.strictEqual(adapter.objects['groups.G-V.valvePosition'].common.unit, '%');
+    });
+
     for (const type of ['HOT_WATER', 'SHUTTER_PROFILE']) {
         it(`makes the profile mode of a ${type} group writable`, async () => {
             const adapter = createHarness();

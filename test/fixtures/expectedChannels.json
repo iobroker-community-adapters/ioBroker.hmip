@@ -5696,7 +5696,7 @@
                 "common": {
                     "name": "valvePosition",
                     "type": "number",
-                    "role": "valve",
+                    "role": "value.valve",
                     "unit": "%",
                     "read": true,
                     "write": false
