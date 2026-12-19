@@ -878,7 +878,7 @@ export const CHANNEL_STATES: Record<string, ChannelStatesEntry> = {
             },
             temperatureOffset: { type: 'number', role: 'value', unit: '°C' },
             valveActualTemperature: { type: 'number', role: 'value.temperature', unit: '°C' },
-            valvePosition: { type: 'number', role: 'valve', unit: '%', derive: 'percent' },
+            valvePosition: { type: 'number', role: 'value.valve', unit: '%', derive: 'percent' },
             valveState: { type: 'string', role: 'text' },
         },
     },
