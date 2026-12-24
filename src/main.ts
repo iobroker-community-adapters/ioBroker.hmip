@@ -313,6 +313,8 @@ class HmIpCloudAccesspointAdapter extends Adapter {
         // a read that started before this snapshot answers for the configuration it replaces
         this._dataEpoch++;
         this._nextHomeRead = performance.now() + this._homeReadInterval;
+        this.log.debug('createRootFolders');
+        await this._createRootFolders();
         this.log.debug('createObjectsForDevices');
         await this._createObjectsForDevices();
         this.log.debug('createObjectsForGroups');
@@ -1375,6 +1377,40 @@ class HmIpCloudAccesspointAdapter extends Adapter {
     }
 
     /**
+     * Creates a folder or channel an object tree hangs from.
+     *
+     * ioBroker wants every level between the instance and a state to be an object of its own:
+     * without one the admin shows a grey placeholder, and the repository checker reports the
+     * missing intermediate object (E3009).
+     *
+     * @param id the container to create
+     * @param type `folder` for a plain grouping, `channel` for a set of states
+     * @param name the name shown in the object tree
+     * @returns when the object exists
+     */
+    _createContainer(id: string, type: 'folder' | 'channel', name: string): Promise<unknown> {
+        return this.extendObject(id, { type, common: { name }, native: {} });
+    }
+
+    /**
+     * Creates the folders the object tree is sorted into.
+     *
+     * A device, group or client the websocket announces later is created below them, so they
+     * have to exist before the first one does.
+     *
+     * @returns when the folders exist
+     */
+    _createRootFolders(): Promise<unknown[]> {
+        return Promise.all([
+            this._createContainer('devices', 'folder', 'Devices'),
+            this._createContainer('groups', 'folder', 'Groups'),
+            this._createContainer('clients', 'folder', 'Clients'),
+            this._createContainer('rules', 'folder', 'Rules'),
+            this._createContainer('homes', 'folder', 'Homes'),
+        ]);
+    }
+
+    /**
      * An indicator for something the cloud reports as a moment rather than as a state.
      *
      * @param id the state to create
@@ -1400,6 +1436,8 @@ class HmIpCloudAccesspointAdapter extends Adapter {
      * @returns when the event has been published
      */
     async _raiseEventState(id: string, name: string): Promise<void> {
+        // an event on a channel that declared none still needs the channel it is filed under
+        await this._createContainer(id.slice(0, id.lastIndexOf('.')), 'channel', 'Events');
         await this._createEventState(id, name);
         await this.secureSetStateAsync(id, true, true);
     }
@@ -2305,6 +2343,8 @@ class HmIpCloudAccesspointAdapter extends Adapter {
                 native: {},
             }),
         );
+        promises.push(this._createContainer(`devices.${device.id}.info`, 'channel', 'Information'));
+        promises.push(this._createContainer(`devices.${device.id}.channels`, 'folder', 'Channels'));
         promises.push(
             this.extendObject(`devices.${device.id}.info.type`, {
                 type: 'state',
@@ -2372,6 +2412,7 @@ class HmIpCloudAccesspointAdapter extends Adapter {
                 }),
             );
             if (EVENT_CHANNELS.includes(fc.functionalChannelType as string)) {
+                promises.push(this._createContainer(`devices.${device.id}.channels.${i}.events`, 'channel', 'Events'));
                 promises.push(
                     ...CHANNEL_EVENTS.map(event =>
                         this._createEventState(`devices.${device.id}.channels.${i}.events.${event}`, event),
@@ -2379,6 +2420,7 @@ class HmIpCloudAccesspointAdapter extends Adapter {
                 );
             }
             if (CODE_STATE_CHANNELS.includes(fc.functionalChannelType as string)) {
+                promises.push(this._createContainer(`devices.${device.id}.events`, 'channel', 'Events'));
                 promises.push(
                     ...CODE_STATES.map(codeState =>
                         this._createEventState(`devices.${device.id}.events.${codeState}`, codeState),
@@ -2406,6 +2448,7 @@ class HmIpCloudAccesspointAdapter extends Adapter {
         promises.push(
             this.extendObject(`groups.${group.id}`, { type: 'device', common: { name: group.label }, native: {} }),
         );
+        promises.push(this._createContainer(`groups.${group.id}.info`, 'channel', 'Information'));
         promises.push(
             this.extendObject(`groups.${group.id}.info.type`, {
                 type: 'state',
@@ -3418,6 +3461,7 @@ class HmIpCloudAccesspointAdapter extends Adapter {
         promises.push(
             this.extendObject(`rules.${rule.id}`, { type: 'device', common: { name: rule.label }, native: {} }),
         );
+        promises.push(this._createContainer(`rules.${rule.id}.info`, 'channel', 'Information'));
         promises.push(
             this.extendObject(`rules.${rule.id}.info.type`, {
                 type: 'state',
@@ -3620,6 +3664,7 @@ class HmIpCloudAccesspointAdapter extends Adapter {
                 native: {},
             }),
         );
+        promises.push(this._createContainer(`clients.${client.id}.info`, 'channel', 'Information'));
         promises.push(
             this.extendObject(`clients.${client.id}.info.label`, {
                 type: 'state',
@@ -3637,6 +3682,16 @@ class HmIpCloudAccesspointAdapter extends Adapter {
         // a home the cloud sent without a security solution still gets its objects
         const securityAndAlarm = (home.functionalHomes || {}).SECURITY_AND_ALARM || {};
         promises.push(this.extendObject(`homes.${home.id}`, { type: 'device', common: {}, native: {} }));
+        promises.push(this._createContainer(`homes.${home.id}.weather`, 'channel', 'Weather'));
+        promises.push(this._createContainer(`homes.${home.id}.functionalHomes`, 'folder', 'Functional homes'));
+        for (const [solution, name] of [
+            ['securityAndAlarm', 'Security and alarm'],
+            ['indoorClimate', 'Indoor climate'],
+            ['lightAndShadow', 'Light and shadow'],
+            ['weatherAndEnvironment', 'Weather and environment'],
+        ]) {
+            promises.push(this._createContainer(`homes.${home.id}.functionalHomes.${solution}`, 'channel', name));
+        }
 
         promises.push(
             this.extendObject(`homes.${home.id}.powerMeterCurrency`, {
