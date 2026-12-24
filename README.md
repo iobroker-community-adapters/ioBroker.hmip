@@ -76,6 +76,7 @@ https://forum.iobroker.net/topic/27532/homematic-ip-cloud-access-point-adapter
 ## Changelog
 ### **WORK IN PROGRESS**
 * (GermanBluefox) (breaking) valvePosition of heating groups is now reported in percent (0-100) like the device channel; role of valvePosition changed to value.valve (#1122)
+* (@tt-tom17) The object tree now has an object on every level: the folders devices, groups, clients, rules and homes and the info, channels, events, weather and functionalHomes containers were missing, so the admin showed grey placeholders and the repository checker reported E3009
 
 ### 4.1.0 (2026-10-24)
 - (@micw421) Groups of type EXTENDED_LINKED_SHUTTER can now be driven: shutterLevel, slatsLevel and stop are writable, and the group publishes its shading levels, processing, dutyCycle, lowBat and unreach

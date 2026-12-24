@@ -1813,3 +1813,59 @@ describe('channel and code state events', () => {
         assert.deepStrictEqual(adapter.logged.warn, [], 'a keypad must not fill the log with unhandled events');
     });
 });
+
+describe('the object tree', () => {
+    // ioBroker wants every level between the instance and a state to be an object of its own:
+    // the admin shows a grey placeholder for a missing one, and the repository checker reports
+    // it as E3009. A state is a leaf (E2004).
+    it('creates every object between the instance and a state', async () => {
+        const adapter = createHarness();
+        await adapter._createRootFolders();
+        await adapter._createObjectsForDevice({
+            id: 'DEV',
+            label: 'Button',
+            type: 'PUSH_BUTTON',
+            functionalChannels: {
+                0: { functionalChannelType: 'DEVICE_BASE' },
+                1: { functionalChannelType: 'SINGLE_KEY_CHANNEL' },
+            },
+        });
+        await adapter._createObjectsForDevice({
+            id: 'WKP',
+            label: 'Keypad',
+            type: 'WALL_MOUNTED_PIN_PAD',
+            functionalChannels: { 0: { functionalChannelType: 'DEVICE_BLOCKING_WITH_TEACHABLE_CODE' } },
+        });
+        await adapter._createObjectsForGroup({ id: 'G1', type: 'HEATING', label: 'Heating' });
+        await adapter._createObjectsForHome(HOME);
+        await adapter._createObjectsForRule({ id: 'R1', type: 'SIMPLE', label: 'Rule' });
+        await adapter._createObjectsForClient({ id: 'C1', label: 'Client' });
+        // an event on a channel that declared none arrives at runtime
+        await adapter._eventRaised({
+            pushEventType: 'DEVICE_CHANNEL_EVENT',
+            deviceId: 'DEV',
+            channelIndex: 0,
+            channelEventType: 'KEY_PRESS_SHORT',
+        });
+
+        const ids = Object.keys(adapter.objects);
+        assert.ok(ids.length > 100, `only ${ids.length} objects`);
+        for (const id of ids) {
+            const object = adapter.objects[id];
+            assert.ok(['folder', 'device', 'channel', 'state'].includes(object.type), `${id} has type ${object.type}`);
+            const levels = id.split('.');
+            for (let i = 1; i < levels.length; i++) {
+                const parent = levels.slice(0, i).join('.');
+                const parentObject = adapter.objects[parent];
+                assert.ok(parentObject, `${id} hangs from ${parent}, which is no object`);
+                assert.notStrictEqual(parentObject.type, 'state', `${parent} is a state with children`);
+            }
+        }
+        assert.strictEqual(adapter.objects.devices.type, 'folder');
+        assert.strictEqual(adapter.objects['devices.DEV.channels'].type, 'folder');
+        assert.strictEqual(adapter.objects['devices.DEV.channels.0.events'].type, 'channel');
+        assert.strictEqual(adapter.objects['devices.WKP.events'].type, 'channel');
+        assert.strictEqual(adapter.objects['homes.HOME.functionalHomes'].type, 'folder');
+        assert.strictEqual(adapter.objects['homes.HOME.functionalHomes.indoorClimate'].type, 'channel');
+    });
+});
