@@ -75,6 +75,7 @@ https://forum.iobroker.net/topic/27532/homematic-ip-cloud-access-point-adapter
 -->
 ## Changelog
 ### **WORK IN PROGRESS**
+- (copilot) Adapter requires node.js >= 22.22.2 now
 * (GermanBluefox) (breaking) valvePosition of heating groups is now reported in percent (0-100) like the device channel; role of valvePosition changed to value.valve (#1122)
 
 ### 4.1.0 (2026-10-24)
