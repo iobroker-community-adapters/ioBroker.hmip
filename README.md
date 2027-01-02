@@ -77,6 +77,7 @@ https://forum.iobroker.net/topic/27532/homematic-ip-cloud-access-point-adapter
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22.22.2 now
 * (GermanBluefox) (breaking) valvePosition of heating groups is now reported in percent (0-100) like the device channel; role of valvePosition changed to value.valve (#1122)
+* (GermanBluefox) Fixed "Converting circular structure to JSON" on reconnect without internet: the real request error is logged now (#1136)
 
 ### 4.1.0 (2026-10-24)
 - (@micw421) Groups of type EXTENDED_LINKED_SHUTTER can now be driven: shutterLevel, slatsLevel and stop are writable, and the group publishes its shading levels, processing, dutyCycle, lowBat and unreach
