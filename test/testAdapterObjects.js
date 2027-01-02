@@ -1087,6 +1087,52 @@ describe('adapter housekeeping', () => {
     });
 });
 
+describe('reporting a failed request', () => {
+    /** an error the way axios hands it over: a circular request, and a config carrying the tokens */
+    function requestFailure(message, properties) {
+        const request = {};
+        request.self = request;
+        const config = { headers: { AUTHTOKEN: 'SECRET' } };
+        return Object.assign(new Error(message), { request, config, toJSON: () => ({ message, config }) }, properties);
+    }
+
+    it('names the network error when no response came back', () => {
+        const adapter = createHarness();
+        const error = requestFailure('getaddrinfo ENOTFOUND lookup.homematic.com', { code: 'ENOTFOUND' });
+
+        assert.doesNotThrow(() => adapter._requestError(error));
+        assert.deepStrictEqual(adapter.logged.warn, [
+            'Request error: ENOTFOUND - getaddrinfo ENOTFOUND lookup.homematic.com',
+        ]);
+    });
+
+    it('falls back to what is known when the error has no message', () => {
+        const adapter = createHarness();
+        adapter._requestError(requestFailure('', { code: 'ETIMEDOUT' }));
+        adapter._requestError(requestFailure(''));
+
+        assert.deepStrictEqual(adapter.logged.warn, ['Request error: ETIMEDOUT', 'Request error: Error']);
+    });
+
+    it('does not log the tokens when the request could not be set up', () => {
+        const adapter = createHarness();
+        adapter._requestError(requestFailure('Invalid URL', { code: 'ERR_INVALID_URL', request: undefined }));
+
+        assert.deepStrictEqual(adapter.logged.warn, ['Request error: ERR_INVALID_URL - Invalid URL']);
+    });
+
+    it('reports status and data when the cloud did respond', () => {
+        const adapter = createHarness();
+        const response = { status: 403, data: { errorCode: 'INVALID_AUTHORIZATION' } };
+        adapter._requestError(requestFailure('Request failed with status code 403', { response }));
+
+        assert.deepStrictEqual(adapter.logged.warn, [
+            'Request error data: [object Object], ({"errorCode":"INVALID_AUTHORIZATION"})',
+            'Request error status: 403',
+        ]);
+    });
+});
+
 describe('cleanups that prevent a silent failure', () => {
     // an older version of the adapter shipped these datapoints writable, and extendObject merges,
     // so the stored native still dispatches unless the table clears it

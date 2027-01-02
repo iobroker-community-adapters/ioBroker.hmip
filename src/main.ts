@@ -89,7 +89,7 @@ interface SentryLike {
 /** what axios hands over when a request failed */
 interface RequestFailure {
     response?: { data?: unknown; status?: number };
-    request?: unknown;
+    code?: string;
     message?: string;
 }
 
@@ -1290,16 +1290,13 @@ class HmIpCloudAccesspointAdapter extends Adapter {
                 `Request error data: ${String(failure.response.data)}, (${JSON.stringify(failure.response.data)})`,
             );
             this.log.warn(`Request error status: ${failure.response.status}`);
-        } else if (failure.request) {
-            // The request was made but no response was received
-            // `failure.request` is an instance of XMLHttpRequest in the browser and an instance of
-            // http.ClientRequest in node.js
-            // a ClientRequest has no useful string form, but this line has always said only that
-            // a request was made and nothing came back
-            this.log.warn(`Request error: ${JSON.stringify(failure.request)}`);
         } else {
-            // Something happened in setting up the request that triggered an Error
-            this.log.warn(`Request error: ${failure.message} (${String(error)}, ${JSON.stringify(error)})`);
+            // No response was received, or setting up the request failed
+            // neither the request nor the error may be serialized: the request is circular, and the
+            // error carries the axios config with the auth tokens in its headers
+            // an AggregateError has an empty message, so the code may be all there is
+            const reason = [failure.code, failure.message].filter(Boolean).join(' - ') || String(error);
+            this.log.warn(`Request error: ${reason}`);
         }
     }
 
