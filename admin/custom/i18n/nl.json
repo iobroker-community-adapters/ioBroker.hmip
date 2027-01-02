@@ -1,11 +1,11 @@
 {
-    "custom_hmip_confirming token": "bevestigend token...",
-    "custom_hmip_error occurred during token generation, look at the logs": "er is een fout opgetreden tijdens het genereren van tokens, kijk naar de logboeken",
-    "custom_hmip_not_alive": "HMIP-instantie leeft niet",
-    "custom_hmip_press \"request token\"": "Druk op de volgende knop om een token aan te maken.",
-    "custom_hmip_press blue button on accesspoint": "Druk op de blauwe knop op het toegangspunt",
-    "custom_hmip_press_hcu_button": "Als je een \"Home Control Unit\" gebruikt, druk dan eerst één keer op de knop op de HCU om de verbinding op afstand in te schakelen.",
-    "custom_hmip_request_token": "Token aanvragen",
-    "custom_hmip_started token creation": "Token maken gestart...",
-    "custom_hmip_token created, save settings to use your accesspoint": "token gemaakt, instellingen opslaan om uw toegangspunt te gebruiken"
+    "custom_hmip_confirming token": "Token wordt bevestigd...",
+    "custom_hmip_error occurred during token generation, look at the logs": "Er is een fout opgetreden bij het aanmaken van het token. Zie het log voor details.",
+    "custom_hmip_not_alive": "Instantie is niet actief",
+    "custom_hmip_press \"request token\"": "Klik op de knop hieronder om een token aan te maken.",
+    "custom_hmip_press blue button on accesspoint": "Druk op de blauwe knop van het Access Point of op de knop van de HCU.",
+    "custom_hmip_press_hcu_button": "Bij gebruik van een \"Home Control Unit\" eerst één keer op de knop van de HCU drukken. Daarmee wordt toegang op afstand 5 minuten lang ingeschakeld.",
+    "custom_hmip_request_token": "Token aanmaken",
+    "custom_hmip_started token creation": "Aanmaken van token gestart...",
+    "custom_hmip_token created, save settings to use your accesspoint": "Token aangemaakt. Sla de instellingen op om het Access Point te gebruiken."
 }

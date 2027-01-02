@@ -1,14 +1,15 @@
 {
-    "Enter Access point Sgtin & pin here and press 'Create token' button": "Введите номер точки доступа и PIN-код ниже и нажмите кнопку «Создать токен».",
-    "accesspoint sgtin": "Точка доступа Сержант",
+    "Enter Access point Sgtin & pin here and press 'Create token' button": "Введите ниже SGTIN точки доступа и PIN-код (если он задан), затем нажмите кнопку «Создать токен».",
+    "accesspoint sgtin": "SGTIN точки доступа",
     "authToken": "Токен аутентификации",
-    "caution - this adapter is only for communication with a homematic ip cloudaccesspoint": "Внимание! Этот адаптер предназначен только для связи с облачной точкой доступа Homematic IP или HCU!",
+    "caution - this adapter is only for communication with a homematic ip cloudaccesspoint": "Внимание: этот адаптер работает только с облачной точкой доступа Homematic IP или Home Control Unit (HCU)!",
     "clientAuthToken": "Токен аутентификации клиента",
-    "clientId": "Идентификатор клиента",
+    "clientId": "ID клиента",
+    "device id": "ID устройства",
     "device name": "Имя устройства",
-    "id for your homematic device, leave empty or reuse already created one (if you remove adapter and install again)": "Идентификатор вашего устройства HMIP, оставьте пустым или используйте уже созданный (из более ранней установки адаптера)",
-    "name for the device shown in the app": "Имя устройства, отображаемое в приложении",
-    "normally filled by token creation": "Эти данные обычно заполняются автоматически при создании токена.",
-    "pin": "ПРИКОЛОТЬ",
-    "token data": "Данные токена HMIP"
+    "id for your homematic device, leave empty or reuse already created one (if you remove adapter and install again)": "ID этого клиента на точке доступа. Оставьте пустым, чтобы создать новый, или введите ID из предыдущей установки адаптера.",
+    "name for the device shown in the app": "Имя этого клиента в приложении Homematic IP",
+    "normally filled by token creation": "Эти поля заполняются автоматически при создании токена.",
+    "pin": "PIN-код",
+    "token data": "Данные токена"
 }

@@ -1,14 +1,15 @@
 {
-    "Enter Access point Sgtin & pin here and press 'Create token' button": "Ingrese el código de punto de acceso y el PIN a continuación y presione el botón 'Crear token'",
-    "accesspoint sgtin": "Punto de acceso Sgtin",
-    "authToken": "token de autenticación",
-    "caution - this adapter is only for communication with a homematic ip cloudaccesspoint": "Precaución: ¡este adaptador es solo para comunicación con un punto de acceso a la nube IP o HCU de Homematic!",
-    "clientAuthToken": "Token de autenticación de cliente",
+    "Enter Access point Sgtin & pin here and press 'Create token' button": "Introduzca abajo el SGTIN del punto de acceso y el PIN (si está configurado) y pulse el botón \"Crear token\".",
+    "accesspoint sgtin": "SGTIN del punto de acceso",
+    "authToken": "Token de autenticación",
+    "caution - this adapter is only for communication with a homematic ip cloudaccesspoint": "Atención: este adaptador solo funciona con un punto de acceso en la nube Homematic IP o una Home Control Unit (HCU).",
+    "clientAuthToken": "Token de autenticación del cliente",
     "clientId": "ID de cliente",
+    "device id": "ID del dispositivo",
     "device name": "Nombre del dispositivo",
-    "id for your homematic device, leave empty or reuse already created one (if you remove adapter and install again)": "ID de su dispositivo HMIP, déjelo vacío o reutilice uno ya creado (de una instalación de adaptador anterior)",
-    "name for the device shown in the app": "Nombre del dispositivo que se muestra en la aplicación.",
-    "normally filled by token creation": "Estos datos normalmente se completan automáticamente al crear el token.",
-    "pin": "ALFILER",
-    "token data": "Datos del token HMIP"
+    "id for your homematic device, leave empty or reuse already created one (if you remove adapter and install again)": "ID de este cliente en el punto de acceso. Déjelo vacío para crear uno nuevo o introduzca el ID de una instalación anterior del adaptador.",
+    "name for the device shown in the app": "Nombre de este cliente en la aplicación Homematic IP",
+    "normally filled by token creation": "Estos campos se rellenan automáticamente al crear el token.",
+    "pin": "PIN",
+    "token data": "Datos del token"
 }

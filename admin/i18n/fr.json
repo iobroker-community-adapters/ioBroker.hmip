@@ -1,14 +1,15 @@
 {
-    "Enter Access point Sgtin & pin here and press 'Create token' button": "Entrez le Sgtin et le code PIN du point d'accès ci-dessous et appuyez sur le bouton « Créer un jeton »",
-    "accesspoint sgtin": "Point d'accès Sgtin",
+    "Enter Access point Sgtin & pin here and press 'Create token' button": "Saisir ci-dessous le SGTIN du point d'accès et le code PIN (s'il est défini), puis cliquer sur « Créer un jeton ».",
+    "accesspoint sgtin": "SGTIN du point d'accès",
     "authToken": "Jeton d'authentification",
-    "caution - this adapter is only for communication with a homematic ip cloudaccesspoint": "Attention : cet adaptateur est uniquement destiné à la communication avec un point d'accès cloud Homematic IP ou un HCU !",
-    "clientAuthToken": "Jeton d'authentification client",
-    "clientId": "Identifiant client",
+    "caution - this adapter is only for communication with a homematic ip cloudaccesspoint": "Attention : cet adaptateur fonctionne uniquement avec un point d'accès cloud Homematic IP ou une Home Control Unit (HCU) !",
+    "clientAuthToken": "Jeton d'authentification du client",
+    "clientId": "ID client",
+    "device id": "ID de l'appareil",
     "device name": "Nom de l'appareil",
-    "id for your homematic device, leave empty or reuse already created one (if you remove adapter and install again)": "ID de votre appareil HMIP, laissez vide ou réutilisez celui déjà créé (à partir d'une installation antérieure de l'adaptateur)",
-    "name for the device shown in the app": "Nom de l'appareil affiché dans l'application",
-    "normally filled by token creation": "Ces données sont normalement renseignées automatiquement lors de la création du token.",
-    "pin": "ÉPINGLE",
-    "token data": "Données du jeton HMIP"
+    "id for your homematic device, leave empty or reuse already created one (if you remove adapter and install again)": "ID de ce client auprès du point d'accès. Laisser vide pour en créer un nouveau, ou saisir l'ID d'une installation précédente de l'adaptateur.",
+    "name for the device shown in the app": "Nom de ce client dans l'application Homematic IP",
+    "normally filled by token creation": "Ces champs sont remplis automatiquement lors de la création du jeton.",
+    "pin": "Code PIN",
+    "token data": "Données du jeton"
 }
