@@ -1,14 +1,15 @@
 {
-    "Enter Access point Sgtin & pin here and press 'Create token' button": "Voer hieronder de toegangspuntcode en pincode in en druk op de knop 'Token maken'",
-    "accesspoint sgtin": "Toegangspunt Sgtin",
+    "Enter Access point Sgtin & pin here and press 'Create token' button": "Voer hieronder de SGTIN van het Access Point en de pincode (indien ingesteld) in en klik daarna op \"Token aanmaken\".",
+    "accesspoint sgtin": "SGTIN van het Access Point",
     "authToken": "Authenticatietoken",
-    "caution - this adapter is only for communication with a homematic ip cloudaccesspoint": "Let op: deze adapter is alleen bedoeld voor communicatie met een Homematic IP Cloud-Access-Point of HCU!",
-    "clientAuthToken": "Clientverificatietoken",
-    "clientId": "Klant-ID",
+    "caution - this adapter is only for communication with a homematic ip cloudaccesspoint": "Let op: deze adapter werkt alleen met een Homematic IP Cloud Access Point of een Home Control Unit (HCU)!",
+    "clientAuthToken": "Client-authenticatietoken",
+    "clientId": "Client-ID",
+    "device id": "Apparaat-ID",
     "device name": "Apparaatnaam",
-    "id for your homematic device, leave empty or reuse already created one (if you remove adapter and install again)": "ID van uw HMIP-apparaat, leeg laten of een reeds aangemaakte gebruiken (van een eerdere adapterinstallatie)",
-    "name for the device shown in the app": "Naam voor het apparaat weergegeven in de app",
-    "normally filled by token creation": "Deze gegevens worden normaal gesproken automatisch ingevuld bij het maken van het token.",
-    "pin": "PIN",
-    "token data": "HMIP-tokengegevens"
+    "id for your homematic device, leave empty or reuse already created one (if you remove adapter and install again)": "ID van deze client bij het Access Point. Leeg laten om een nieuwe ID aan te maken, of de ID van een eerdere installatie van de adapter invoeren.",
+    "name for the device shown in the app": "Naam van deze client in de Homematic IP-app",
+    "normally filled by token creation": "Deze velden worden automatisch ingevuld wanneer het token wordt aangemaakt.",
+    "pin": "Pincode",
+    "token data": "Tokengegevens"
 }

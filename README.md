@@ -44,7 +44,7 @@ Note that `functionalHomes.securityAndAlarm.active` is not the armed state - it 
 
 ## Important Info what can be done with this adapter
 !!! You can only trigger events with this adapter that can be triggered through the original Homematic IP app. 
-For example, direct connections between devices have no events in the app and can also not be triggert through this adapter!!! 
+For example, direct connections between devices have no events in the app and can also not be triggered through this adapter!!! 
 
 ## Settings
 * enter your SGTIN (back of the Access Point) and the PIN (if set before), and validate the data via press of the blue LED Button. This will create an Authentication token.
@@ -77,6 +77,7 @@ https://forum.iobroker.net/topic/27532/homematic-ip-cloud-access-point-adapter
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22.22.2 now
 * (GermanBluefox) (breaking) valvePosition of heating groups is now reported in percent (0-100) like the device channel; role of valvePosition changed to value.valve (#1122)
+- (@Apollon77) Revised all texts and the translations
 
 ### 4.1.0 (2026-10-24)
 - (@micw421) Groups of type EXTENDED_LINKED_SHUTTER can now be driven: shutterLevel, slatsLevel and stop are writable, and the group publishes its shading levels, processing, dutyCycle, lowBat and unreach

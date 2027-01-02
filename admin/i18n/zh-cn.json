@@ -1,14 +1,15 @@
 {
-    "Enter Access point Sgtin & pin here and press 'Create token' button": "在下面输入接入点 Sgtin 和 PIN，然后按“创建令牌”按钮",
-    "accesspoint sgtin": "接入点 Sgtin",
+    "Enter Access point Sgtin & pin here and press 'Create token' button": "请在下方输入接入点的 SGTIN 和 PIN（如已设置），然后点击“创建令牌”按钮。",
+    "accesspoint sgtin": "接入点 SGTIN",
     "authToken": "身份验证令牌",
-    "caution - this adapter is only for communication with a homematic ip cloudaccesspoint": "注意 - 该适配器仅用于与 Homematic IP 云接入点或 HCU 通信！",
+    "caution - this adapter is only for communication with a homematic ip cloudaccesspoint": "注意：此适配器仅适用于 Homematic IP 云接入点或 Home Control Unit（HCU）！",
     "clientAuthToken": "客户端身份验证令牌",
-    "clientId": "客户ID",
+    "clientId": "客户端 ID",
+    "device id": "设备 ID",
     "device name": "设备名称",
-    "id for your homematic device, leave empty or reuse already created one (if you remove adapter and install again)": "您的 HMIP 设备的 ID，留空或重复使用已创建的设备（来自较早的适配器安装）",
-    "name for the device shown in the app": "应用程序中显示的设备名称",
-    "normally filled by token creation": "这些数据通常在创建令牌时自动填充。",
-    "pin": "别针",
-    "token data": "HMIP 令牌数据"
+    "id for your homematic device, leave empty or reuse already created one (if you remove adapter and install again)": "此客户端在接入点上的 ID。留空则创建新的 ID，或输入之前安装适配器时的 ID。",
+    "name for the device shown in the app": "此客户端在 Homematic IP 应用中的名称",
+    "normally filled by token creation": "创建令牌时会自动填写这些字段。",
+    "pin": "PIN",
+    "token data": "令牌数据"
 }

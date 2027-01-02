@@ -1,11 +1,11 @@
 {
-    "custom_hmip_confirming token": "ficha de confirmación...",
-    "custom_hmip_error occurred during token generation, look at the logs": "ocurrió un error durante la generación del token, mire los registros",
-    "custom_hmip_not_alive": "La instancia de HMIP no está viva",
-    "custom_hmip_press \"request token\"": "Para crear una ficha, pulse el siguiente botón.",
-    "custom_hmip_press blue button on accesspoint": "Presione el botón azul en el punto de acceso",
-    "custom_hmip_press_hcu_button": "Si utiliza una \"Home Control Unit\", pulse inicialmente una vez el botón de la HCU para activar la conexión remota.",
-    "custom_hmip_request_token": "Solicitud de token",
-    "custom_hmip_started token creation": "Comenzó la creación del token...",
-    "custom_hmip_token created, save settings to use your accesspoint": "token creado, guarde la configuración para usar su punto de acceso"
+    "custom_hmip_confirming token": "Confirmando el token...",
+    "custom_hmip_error occurred during token generation, look at the logs": "Se produjo un error al crear el token. Consulte el registro para más detalles.",
+    "custom_hmip_not_alive": "La instancia no está en ejecución",
+    "custom_hmip_press \"request token\"": "Para crear un token, pulse el botón de abajo.",
+    "custom_hmip_press blue button on accesspoint": "Pulse el botón azul del punto de acceso o el botón de la HCU.",
+    "custom_hmip_press_hcu_button": "Si se usa una \"Home Control Unit\", pulse primero una vez el botón de la HCU. Esto activa el acceso remoto durante 5 minutos.",
+    "custom_hmip_request_token": "Crear token",
+    "custom_hmip_started token creation": "Creación del token iniciada...",
+    "custom_hmip_token created, save settings to use your accesspoint": "Token creado. Guarde la configuración para usar el punto de acceso."
 }

@@ -1,14 +1,15 @@
 {
-    "Enter Access point Sgtin & pin here and press 'Create token' button": "Insira o Sgtin e o PIN do ponto de acesso abaixo e pressione o botão 'Criar token'",
-    "accesspoint sgtin": "Ponto de acesso Sgtin",
+    "Enter Access point Sgtin & pin here and press 'Create token' button": "Insira abaixo o SGTIN do ponto de acesso e o PIN (se definido) e clique no botão \"Criar token\".",
+    "accesspoint sgtin": "SGTIN do ponto de acesso",
     "authToken": "Token de autenticação",
-    "caution - this adapter is only for communication with a homematic ip cloudaccesspoint": "Cuidado - este adaptador é apenas para comunicação com um Homematic IP Cloud-Access-Point ou HCU!",
+    "caution - this adapter is only for communication with a homematic ip cloudaccesspoint": "Atenção: este adaptador só funciona com um ponto de acesso na nuvem Homematic IP ou uma Home Control Unit (HCU)!",
     "clientAuthToken": "Token de autenticação do cliente",
     "clientId": "ID do cliente",
+    "device id": "ID do dispositivo",
     "device name": "Nome do dispositivo",
-    "id for your homematic device, leave empty or reuse already created one (if you remove adapter and install again)": "ID do seu dispositivo HMIP, deixe em branco ou reutilize um já criado (de uma instalação anterior do adaptador)",
-    "name for the device shown in the app": "Nome do dispositivo mostrado no aplicativo",
-    "normally filled by token creation": "Esses dados normalmente são preenchidos automaticamente na criação do token.",
-    "pin": "ALFINETE",
-    "token data": "Dados do Token HMIP"
+    "id for your homematic device, leave empty or reuse already created one (if you remove adapter and install again)": "ID deste cliente no ponto de acesso. Deixe vazio para criar um novo ou insira o ID de uma instalação anterior do adaptador.",
+    "name for the device shown in the app": "Nome deste cliente no aplicativo Homematic IP",
+    "normally filled by token creation": "Estes campos são preenchidos automaticamente ao criar o token.",
+    "pin": "PIN",
+    "token data": "Dados do token"
 }

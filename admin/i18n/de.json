@@ -1,14 +1,15 @@
 {
-    "Enter Access point Sgtin & pin here and press 'Create token' button": "Geben Sie unten die Zugangspunktnummer und die PIN ein und klicken Sie auf die Schaltfläche „Token erstellen“.",
-    "accesspoint sgtin": "Zugangspunkt Sgtin",
+    "Enter Access point Sgtin & pin here and press 'Create token' button": "Unten die SGTIN des Access Points und die PIN (falls vergeben) eingeben und dann auf „Token erstellen“ klicken.",
+    "accesspoint sgtin": "SGTIN des Access Points",
     "authToken": "Authentifizierungstoken",
-    "caution - this adapter is only for communication with a homematic ip cloudaccesspoint": "Achtung – dieser Adapter dient nur zur Kommunikation mit einem Homematic IP Cloud-Access-Point oder HCU!",
+    "caution - this adapter is only for communication with a homematic ip cloudaccesspoint": "Achtung: Dieser Adapter funktioniert nur mit einem Homematic IP Cloud Access Point oder einer Home Control Unit (HCU)!",
     "clientAuthToken": "Client-Authentifizierungstoken",
-    "clientId": "Kunden-ID",
+    "clientId": "Client-ID",
+    "device id": "Geräte-ID",
     "device name": "Gerätename",
-    "id for your homematic device, leave empty or reuse already created one (if you remove adapter and install again)": "ID Ihres HMIP-Geräts, leer lassen oder bereits erstellte wiederverwenden (aus einer früheren Adapterinstallation)",
-    "name for the device shown in the app": "Name für das in der App angezeigte Gerät",
-    "normally filled by token creation": "Diese Daten werden normalerweise beim Erstellen des Tokens automatisch ausgefüllt.",
+    "id for your homematic device, leave empty or reuse already created one (if you remove adapter and install again)": "ID dieses Clients am Access Point. Leer lassen, um eine neue ID zu erzeugen, oder die ID einer früheren Installation des Adapters eingeben.",
+    "name for the device shown in the app": "Name dieses Clients in der Homematic IP App",
+    "normally filled by token creation": "Diese Felder werden beim Erstellen des Tokens automatisch ausgefüllt.",
     "pin": "PIN",
-    "token data": "HMIP-Token-Daten"
+    "token data": "Token-Daten"
 }
